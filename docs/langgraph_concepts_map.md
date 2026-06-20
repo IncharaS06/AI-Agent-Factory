@@ -19,9 +19,21 @@ This file maps required concepts to implementation locations as they are added.
 
 | Concept | Planned Location |
 |---|---|
-| Requirements StateGraph | `app/workflows/requirements/graph.py` |
+| Requirements StateGraph | `app/workflows/requirements/graph.py:build_requirements_graph` |
 | Planning StateGraph | `app/workflows/planning/graph.py` |
 | Codegen StateGraph | `app/workflows/codegen/graph.py` |
 | Planning researcher subgraph | `app/workflows/planning/researcher_subgraph.py` |
 | Codegen dynamic task subgraph | `app/workflows/codegen/task_subgraph_factory.py` |
 | HITL interrupt resume | `app/workflows/common/interrupts.py` |
+
+
+## Requirements Workflow Implemented
+
+| Concept | File / Function |
+|---|---|
+| Requirements state schema with reducers | `app/workflows/requirements/state.py:RequirementsState` |
+| Requirements graph shape | `app/workflows/requirements/graph.py:build_requirements_graph` |
+| Conditional clarification route | `app/workflows/requirements/nodes.py:needs_clarification` |
+| Reflection/self-critique | `app/workflows/requirements/nodes.py:self_critique_gap_analysis_node` |
+| Artifact rendering | `app/workflows/requirements/artifact_renderer.py` |
+| Requirements runner | `app/workflows/requirements/runner.py:run_requirements_workflow` |

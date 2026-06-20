@@ -15,6 +15,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 8: Agentic Design Patterns Knowledge Base.
 - Milestone 9: workflow run manager, SSE replay stream, and HITL foundation.
 - Milestone 10: LangGraph common infrastructure, node hooks, usage tracing, graph PNG endpoint.
+- Milestone 11: Requirements Gathering workflow with reflection gap analysis and approval HITL scaffold.
 
 ## Local Setup — Windows PowerShell
 
@@ -99,6 +100,7 @@ feat: add local embeddings and chroma vector store
 feat: add pattern knowledge base api
 feat: add workflow run manager and streaming foundation
 feat: add langgraph workflow infrastructure
+feat: add requirements gathering workflow
 ```
 
 ## Project Rules
@@ -323,3 +325,39 @@ Tool error handling: app/workflows/common/tool_nodes.py:safe_tool_result
 Graph PNG: app/api/workflow_graphs.py:get_workflow_graph_png
 Token tracing: app/services/usage_tracer.py:TokenTracer
 ```
+
+
+## Requirements Gathering Workflow
+
+Trigger requirements gathering after uploading at least one ready document:
+
+```powershell
+$requirementsRun = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/projects/$($project.id)/workflows/requirements" -Headers $headers -ContentType "application/json" -Body "{`"input`":{`"document_ids`": [`"$documentId`"]}}"
+```
+
+Check run status:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($requirementsRun.run_id)" -Headers $headers
+```
+
+Expected status with clear requirements:
+
+```text
+awaiting_approval
+```
+
+Artifacts are written under:
+
+```text
+data/projects/{project_id}/runs/{run_id}/requirements.md
+data/projects/{project_id}/runs/{run_id}/requirements.json
+```
+
+Approve through REST fallback:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($requirementsRun.run_id)/approve" -Headers $headers
+```
+
+If no usable document content is available, the workflow pauses and creates a clarification request. The WebSocket transport can re-send the pending request. Full LangGraph `interrupt`/`Command(resume=...)` wiring is expanded in later workflow refinements.
