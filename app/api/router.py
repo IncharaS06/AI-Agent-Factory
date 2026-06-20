@@ -10,6 +10,7 @@ from app.api import (
     projects,
     runs,
     sse,
+    workflow_graphs,
     workflows,
 )
 
@@ -24,3 +25,4 @@ api_router.include_router(runs.router)
 api_router.include_router(sse.router)
 api_router.include_router(approvals.router)
 api_router.include_router(hitl_ws.router)
+api_router.include_router(workflow_graphs.router)

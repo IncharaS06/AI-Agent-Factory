@@ -45,3 +45,16 @@ Path traversal protection is implemented in `app/utils/safe_paths.py`. The FileS
 `app/services/vector_store.py` indexes uploaded document chunks into ChromaDB with mandatory `project_id` metadata.
 
 `app/services/rag.py` exposes project-scoped document retrieval for future workflows.
+
+
+## LangGraph Infrastructure
+
+Common graph infrastructure is in `app/workflows/common`. The hook layer wraps workflow nodes and is the single observability seam for:
+
+- `node_started` SSE events
+- `node_completed` SSE events
+- `error` SSE events
+- token/cost usage persistence
+- structured node latency logging
+
+The workflow graph PNG endpoint is `GET /workflows/{name}/graph.png`. Placeholder PNGs are returned until real compiled graphs are wired in workflow milestones.

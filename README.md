@@ -14,6 +14,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 7: local embeddings and ChromaDB vector store.
 - Milestone 8: Agentic Design Patterns Knowledge Base.
 - Milestone 9: workflow run manager, SSE replay stream, and HITL foundation.
+- Milestone 10: LangGraph common infrastructure, node hooks, usage tracing, graph PNG endpoint.
 
 ## Local Setup — Windows PowerShell
 
@@ -97,6 +98,7 @@ feat: add document upload and parsing
 feat: add local embeddings and chroma vector store
 feat: add pattern knowledge base api
 feat: add workflow run manager and streaming foundation
+feat: add langgraph workflow infrastructure
 ```
 
 ## Project Rules
@@ -286,3 +288,38 @@ Message envelope:
 WebSockets are only for server-initiated HITL prompts and client responses. They are not a chat channel.
 
 Current milestone provides the transport and fallback surfaces. LangGraph `interrupt` resume wiring is added in the workflow milestones.
+
+
+## LangGraph Infrastructure
+
+Common workflow infrastructure lives under:
+
+```text
+app/workflows/common/
+```
+
+Key files:
+
+```text
+checkpointer.py         SQLite checkpointer factory
+graph_config.py        thread_id config helper
+hooks.py               pre/post/error node hook wrapper
+tool_nodes.py          ToolNode and safe tool error helpers
+graph_visualization.py graph PNG rendering/cache helpers
+```
+
+Graph PNG endpoint:
+
+```powershell
+Invoke-WebRequest -Uri http://127.0.0.1:8000/workflows/requirements/graph.png -OutFile requirements_graph.png
+```
+
+Concept map:
+
+```text
+Node hooks: app/workflows/common/hooks.py:with_node_hooks
+Checkpointing: app/workflows/common/checkpointer.py:get_sqlite_checkpointer
+Tool error handling: app/workflows/common/tool_nodes.py:safe_tool_result
+Graph PNG: app/api/workflow_graphs.py:get_workflow_graph_png
+Token tracing: app/services/usage_tracer.py:TokenTracer
+```

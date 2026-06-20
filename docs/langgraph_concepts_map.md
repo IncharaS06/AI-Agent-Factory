@@ -1,3 +1,27 @@
 # LangGraph Concepts Map
 
-This file will map grading concepts to implementation files as workflows are added.
+This file maps required concepts to implementation locations as they are added.
+
+## Current Infrastructure
+
+| Concept | File / Function |
+|---|---|
+| SQLite checkpoint factory | `app/workflows/common/checkpointer.py:get_sqlite_checkpointer` |
+| Graph thread config | `app/workflows/common/graph_config.py:workflow_config` |
+| Node hooks | `app/workflows/common/hooks.py:with_node_hooks` |
+| Token tracing | `app/services/usage_tracer.py:TokenTracer` |
+| Usage persistence | `app/db/repositories/usage.py:UsageRepository` |
+| Tool error handling | `app/workflows/common/tool_nodes.py:safe_tool_result` |
+| ToolNode factory | `app/workflows/common/tool_nodes.py:create_tool_node` |
+| Graph PNG endpoint | `app/api/workflow_graphs.py:get_workflow_graph_png` |
+
+## Workflow Concepts To Be Filled In Later
+
+| Concept | Planned Location |
+|---|---|
+| Requirements StateGraph | `app/workflows/requirements/graph.py` |
+| Planning StateGraph | `app/workflows/planning/graph.py` |
+| Codegen StateGraph | `app/workflows/codegen/graph.py` |
+| Planning researcher subgraph | `app/workflows/planning/researcher_subgraph.py` |
+| Codegen dynamic task subgraph | `app/workflows/codegen/task_subgraph_factory.py` |
+| HITL interrupt resume | `app/workflows/common/interrupts.py` |
