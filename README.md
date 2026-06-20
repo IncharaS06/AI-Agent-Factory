@@ -5,6 +5,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 ## Build Status
 
 - Milestone 0: repository bootstrap and project skeleton.
+- Milestone 1: FastAPI foundation, configuration, structured errors, request logging, health endpoint.
 
 ## Local Setup — Windows PowerShell
 
@@ -14,6 +15,14 @@ python -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 copy .env.example .env
+uvicorn app.main:app --reload
+```
+
+Open:
+
+```text
+http://127.0.0.1:8000/docs
+http://127.0.0.1:8000/healthz
 ```
 
 ## Test and Lint
@@ -21,6 +30,19 @@ copy .env.example .env
 ```powershell
 ruff check .
 pytest
+```
+
+## Git History So Far
+
+```powershell
+git log --oneline
+```
+
+Expected commits:
+
+```text
+chore: bootstrap backend project structure
+feat: add fastapi application foundation
 ```
 
 ## Project Rules
