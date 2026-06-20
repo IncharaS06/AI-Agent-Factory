@@ -212,3 +212,18 @@ Creates and executes a code generation run from the latest approved planning run
 ### `GET /projects/{project_id}/runs/{run_id}/artifacts`
 
 Downloads the generated `bundle.zip` for a code generation run.
+
+## Observability
+
+### `GET /projects/{project_id}/runs/{run_id}/usage`
+
+Returns aggregate and per-node usage records for a run.
+
+### `GET /projects/{project_id}/traceability`
+
+Returns project traceability links:
+
+- uploaded document section -> requirement
+- requirement -> selected pattern
+- requirement -> task
+- task -> generated file

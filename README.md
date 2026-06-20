@@ -18,6 +18,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 11: Requirements Gathering workflow with reflection gap analysis and approval HITL scaffold.
 - Milestone 12: Planning workflow with pattern selection, research, architecture, task planning, and critic validation.
 - Milestone 13: Code generation workflow with developer/reviewer scaffold and bundle artifacts.
+- Milestone 14: Usage observability and traceability APIs.
 
 ## Local Setup — Windows PowerShell
 
@@ -105,6 +106,7 @@ feat: add langgraph workflow infrastructure
 feat: add requirements gathering workflow
 feat: add planning workflow
 feat: add code generation workflow
+feat: add observability and traceability api
 ```
 
 ## Project Rules
@@ -420,3 +422,27 @@ data/projects/{project_id}/runs/{run_id}/bundle.zip
 ```
 
 The current deterministic developer writes implementation notes per task. The developer/reviewer boundaries are ready for an Ollama-backed code generator in later refinements.
+
+
+## Observability and Traceability
+
+Get per-run usage:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($planningRun.run_id)/usage" -Headers $headers
+```
+
+Get project traceability:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/projects/$($project.id)/traceability" -Headers $headers
+```
+
+Traceability maps:
+
+```text
+document section -> requirement
+requirement -> selected pattern
+requirement -> task
+task -> generated file
+```

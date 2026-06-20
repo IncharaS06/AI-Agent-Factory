@@ -58,3 +58,9 @@ Common graph infrastructure is in `app/workflows/common`. The hook layer wraps w
 - structured node latency logging
 
 The workflow graph PNG endpoint is `GET /workflows/{name}/graph.png`. Placeholder PNGs are returned until real compiled graphs are wired in workflow milestones.
+
+## Observability and Traceability
+
+Usage records are written through the node hook layer and exposed by `app/api/usage.py`.
+
+Traceability is synthesized by `app/services/traceability_service.py` from requirements output, planning pattern selections, planning tasks, and generated file paths.
