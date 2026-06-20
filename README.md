@@ -8,6 +8,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 1: FastAPI foundation, configuration, structured errors, request logging, health endpoint.
 - Milestone 2: async SQLite + SQLAlchemy database foundation.
 - Milestone 3: JWT authentication with register/login endpoints.
+- Milestone 4: JWT-protected project lifecycle API.
 
 ## Local Setup — Windows PowerShell
 
@@ -85,6 +86,7 @@ chore: bootstrap backend project structure
 feat: add fastapi application foundation
 feat: add async sqlite database setup
 feat: add jwt authentication
+feat: add project lifecycle api
 ```
 
 ## Project Rules
@@ -93,3 +95,21 @@ feat: add jwt authentication
 - Pattern KB is the only global domain resource.
 - WebSockets are only for HITL, not chat.
 - SSE is used for one-way run progress.
+
+
+## Project Lifecycle
+
+All project endpoints require JWT bearer authentication.
+
+Create a project:
+
+```powershell
+$headers = @{ Authorization = "Bearer $token" }
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/projects -Headers $headers -ContentType "application/json" -Body '{"name":"Demo Project","description":"End-to-end demo"}'
+```
+
+List projects:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri http://127.0.0.1:8000/projects -Headers $headers
+```

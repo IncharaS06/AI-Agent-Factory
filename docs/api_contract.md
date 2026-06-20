@@ -62,3 +62,29 @@ Response:
   }
 }
 ```
+
+
+## `POST /projects`
+
+Creates a project for the current authenticated user. Requires `Authorization: Bearer <token>`.
+
+Request:
+
+```json
+{
+  "name": "Demo Project",
+  "description": "End-to-end demo"
+}
+```
+
+## `GET /projects`
+
+Lists projects owned by the current authenticated user.
+
+## `GET /projects/{project_id}`
+
+Returns one owned project. If the project does not exist or belongs to another user, returns `404`.
+
+## `PATCH /projects/{project_id}`
+
+Updates project name, description, or status. If the project does not exist or belongs to another user, returns `404`.
