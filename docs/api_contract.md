@@ -88,3 +88,23 @@ Returns one owned project. If the project does not exist or belongs to another u
 ## `PATCH /projects/{project_id}`
 
 Updates project name, description, or status. If the project does not exist or belongs to another user, returns `404`.
+
+
+## `POST /projects/{project_id}/documents`
+
+Uploads a BRD/PRD/TRD/other document. Requires `Authorization: Bearer <token>`.
+
+Multipart form fields:
+
+- `file`: PDF, DOCX, XLSX, MD, or TXT
+- `kind`: `BRD`, `PRD`, `TRD`, or `other`
+
+Returns `202 Accepted` for a new upload and starts a background parse job. Returns `200 OK` if the same content hash already exists in the project.
+
+## `GET /projects/{project_id}/documents/{document_id}`
+
+Returns parse status, section count, and chunk count. A document outside the path project returns `404`.
+
+## `GET /projects/{project_id}/documents/{document_id}/sections`
+
+Returns the parsed document outline.

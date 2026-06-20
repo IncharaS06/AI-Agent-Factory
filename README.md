@@ -10,6 +10,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 3: JWT authentication with register/login endpoints.
 - Milestone 4: JWT-protected project lifecycle API.
 - Milestone 5: project-scoped local FileStore.
+- Milestone 6: document upload, parsing, sectioning, and chunking.
 
 ## Local Setup — Windows PowerShell
 
@@ -89,6 +90,7 @@ feat: add async sqlite database setup
 feat: add jwt authentication
 feat: add project lifecycle api
 feat: add project-scoped local filestore
+feat: add document upload and parsing
 ```
 
 ## Project Rules
@@ -136,3 +138,32 @@ data/projects/{project_id}/
 ├── runs/
 └── graphs/
 ```
+
+
+## Document Upload
+
+Upload a document to a project:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/projects/$($project.id)/documents" -Headers $headers -Form @{ kind = "BRD"; file = Get-Item ".\sample_brd.txt" }
+```
+
+Check document status:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/projects/$($project.id)/documents/$documentId" -Headers $headers
+```
+
+Get parsed sections:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/projects/$($project.id)/documents/$documentId/sections" -Headers $headers
+```
+
+Supported document types for the current local stack:
+
+```text
+PDF, DOCX, XLSX, MD, TXT
+```
+
+PPTX support requires adding `python-pptx` and will be added if strict PPTX coverage is needed.

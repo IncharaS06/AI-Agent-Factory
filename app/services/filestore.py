@@ -65,6 +65,9 @@ class FileStore:
         directory.mkdir(parents=True, exist_ok=True)
         return directory
 
+    def project_path(self, project_id: str, relative_path: str) -> Path:
+        return safe_join(self.project_root(project_id), relative_path)
+
     def upload_path(self, project_id: str, document_id: str, extension: str) -> Path:
         reject_unsafe_path_part(document_id, label="document_id")
         clean_extension = extension.lstrip(".").lower()

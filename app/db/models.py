@@ -81,6 +81,7 @@ class Document(IDMixin, TimestampMixin, Base):
 
     project: Mapped[Project] = relationship(back_populates="documents")
     sections: Mapped[list["DocumentSection"]] = relationship(back_populates="document")
+    chunks: Mapped[list["DocumentChunk"]] = relationship(back_populates="document")
 
 
 class DocumentSection(IDMixin, TimestampMixin, Base):
@@ -99,6 +100,24 @@ class DocumentSection(IDMixin, TimestampMixin, Base):
     text_preview: Mapped[str | None] = mapped_column(Text)
 
     document: Mapped[Document] = relationship(back_populates="sections")
+
+
+class DocumentChunk(IDMixin, TimestampMixin, Base):
+    __tablename__ = "document_chunks"
+    __table_args__ = (
+        Index("ix_document_chunks_project_document", "project_id", "document_id"),
+        Index("ix_document_chunks_project_section", "project_id", "section_id"),
+        Index("ix_document_chunks_project_chunk", "project_id", "chunk_id", unique=True),
+    )
+
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"), index=True, nullable=False)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id"), index=True, nullable=False)
+    section_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    chunk_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+
+    document: Mapped[Document] = relationship(back_populates="chunks")
 
 
 class Pattern(IDMixin, TimestampMixin, Base):
