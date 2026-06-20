@@ -6,6 +6,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 
 - Milestone 0: repository bootstrap and project skeleton.
 - Milestone 1: FastAPI foundation, configuration, structured errors, request logging, health endpoint.
+- Milestone 2: async SQLite + SQLAlchemy database foundation.
 
 ## Local Setup — Windows PowerShell
 
@@ -15,6 +16,7 @@ python -m venv .venv
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 copy .env.example .env
+python scripts/init_db.py
 uvicorn app.main:app --reload
 ```
 
@@ -32,6 +34,29 @@ ruff check .
 pytest
 ```
 
+## Check Database Data
+
+Initialize the database:
+
+```powershell
+python scripts/init_db.py
+```
+
+List tables and row counts:
+
+```powershell
+python scripts/inspect_db.py
+```
+
+Or with the SQLite CLI:
+
+```powershell
+sqlite3 .\data\app.sqlite
+.tables
+SELECT * FROM users;
+.quit
+```
+
 ## Git History So Far
 
 ```powershell
@@ -43,6 +68,7 @@ Expected commits:
 ```text
 chore: bootstrap backend project structure
 feat: add fastapi application foundation
+feat: add async sqlite database setup
 ```
 
 ## Project Rules

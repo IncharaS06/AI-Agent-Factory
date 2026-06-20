@@ -6,3 +6,4 @@ class HealthResponse(BaseModel):
     app_name: str
     app_version: str
     environment: str
+    checks: dict[str, str] = Field(default_factory=dict)

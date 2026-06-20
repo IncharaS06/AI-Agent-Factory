@@ -7,4 +7,6 @@ def test_healthz_returns_ok(client):
     assert body["app_name"] == "AI Agent Factory"
     assert body["app_version"] == "0.1.0"
     assert body["environment"] == "dev"
+    assert body["checks"]["sqlite"] == "ok"
+    assert body["checks"]["filesystem"] == "ok"
     assert "x-request-id" in response.headers

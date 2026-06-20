@@ -1,1 +1,11 @@
-print("Database initialization will be added in the SQLite milestone.")
+import asyncio
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.db.init_db import init_db
+
+if __name__ == "__main__":
+    asyncio.run(init_db())
+    print("Database schema initialized.")
