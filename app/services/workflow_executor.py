@@ -2,6 +2,7 @@ import logging
 
 from app.db.enums import WorkflowName
 from app.db.session import get_sessionmaker
+from app.workflows.codegen.runner import run_codegen_workflow
 from app.workflows.planning.runner import run_planning_workflow
 from app.workflows.requirements.runner import run_requirements_workflow
 
@@ -21,6 +22,9 @@ async def execute_workflow_background(
             return
         if workflow_name == WorkflowName.PLANNING:
             await run_planning_workflow(project_id=project_id, run_id=run_id, session=session)
+            return
+        if workflow_name == WorkflowName.CODEGEN:
+            await run_codegen_workflow(project_id=project_id, run_id=run_id, session=session)
             return
         logger.info(
             "workflow_execution_not_implemented",

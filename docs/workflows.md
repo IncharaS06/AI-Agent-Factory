@@ -67,3 +67,35 @@ Implemented concepts:
 - Plan-and-execute task list
 - Critic validation loop shape
 - Approval request scaffold
+
+## Workflow 3: Code Generation
+
+Implemented files:
+
+- `app/workflows/codegen/state.py`
+- `app/workflows/codegen/schemas.py`
+- `app/workflows/codegen/nodes.py`
+- `app/workflows/codegen/graph.py`
+- `app/workflows/codegen/runner.py`
+- `app/workflows/codegen/developer.py`
+- `app/workflows/codegen/reviewers.py`
+- `app/workflows/codegen/artifact_writer.py`
+- `app/workflows/codegen/bundle_builder.py`
+
+Current graph shape:
+
+```text
+load_approved_plan
+  -> dynamic_task_subgraph
+  -> bundle_workspace
+  -> final_approval_interrupt
+```
+
+Implemented concepts:
+
+- Plan-and-execute consumer over approved tasks
+- Developer scaffold
+- Parallel reviewer scaffold shape
+- Generated workspace writes through FileStore
+- MANIFEST.json and bundle.zip creation
+- Final approval request scaffold

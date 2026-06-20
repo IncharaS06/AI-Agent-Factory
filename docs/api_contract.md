@@ -202,3 +202,13 @@ Updates task fields and validates that dependencies reference only earlier tasks
 ### `GET /projects/{project_id}/runs/{run_id}/research`
 
 Returns cited research findings from document RAG, Pattern KB search, web placeholder, and LLM placeholder.
+
+## Code Generation Outputs
+
+### `POST /projects/{project_id}/workflows/codegen`
+
+Creates and executes a code generation run from the latest approved planning run.
+
+### `GET /projects/{project_id}/runs/{run_id}/artifacts`
+
+Downloads the generated `bundle.zip` for a code generation run.

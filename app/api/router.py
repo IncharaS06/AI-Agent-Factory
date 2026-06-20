@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from app.api import (
     approvals,
+    artifacts,
     auth,
     documents,
     health,
@@ -28,5 +29,6 @@ api_router.include_router(sse.router)
 api_router.include_router(tasks.router)
 api_router.include_router(research.router)
 api_router.include_router(approvals.router)
+api_router.include_router(artifacts.router)
 api_router.include_router(hitl_ws.router)
 api_router.include_router(workflow_graphs.router)

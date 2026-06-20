@@ -17,6 +17,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 10: LangGraph common infrastructure, node hooks, usage tracing, graph PNG endpoint.
 - Milestone 11: Requirements Gathering workflow with reflection gap analysis and approval HITL scaffold.
 - Milestone 12: Planning workflow with pattern selection, research, architecture, task planning, and critic validation.
+- Milestone 13: Code generation workflow with developer/reviewer scaffold and bundle artifacts.
 
 ## Local Setup — Windows PowerShell
 
@@ -103,6 +104,7 @@ feat: add workflow run manager and streaming foundation
 feat: add langgraph workflow infrastructure
 feat: add requirements gathering workflow
 feat: add planning workflow
+feat: add code generation workflow
 ```
 
 ## Project Rules
@@ -393,3 +395,28 @@ data/projects/{project_id}/runs/{run_id}/research_log.json
 data/projects/{project_id}/runs/{run_id}/architecture.md
 data/projects/{project_id}/runs/{run_id}/task_list.json
 ```
+
+
+## Code Generation Workflow
+
+After approving a planning run, trigger code generation:
+
+```powershell
+$codegenRun = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/projects/$($project.id)/workflows/codegen" -Headers $headers -ContentType "application/json" -Body '{"input":{}}'
+```
+
+Download generated bundle:
+
+```powershell
+Invoke-WebRequest -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($codegenRun.run_id)/artifacts" -Headers $headers -OutFile bundle.zip
+```
+
+Artifacts are written under:
+
+```text
+data/projects/{project_id}/runs/{run_id}/workspace/
+data/projects/{project_id}/runs/{run_id}/MANIFEST.json
+data/projects/{project_id}/runs/{run_id}/bundle.zip
+```
+
+The current deterministic developer writes implementation notes per task. The developer/reviewer boundaries are ready for an Ollama-backed code generator in later refinements.

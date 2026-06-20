@@ -52,3 +52,15 @@ This file maps required concepts to implementation locations as they are added.
 | Critic loop condition | `app/workflows/planning/nodes.py:critic_passed` |
 | Task endpoints | `app/api/tasks.py` |
 | Research endpoint | `app/api/research.py` |
+
+## Code Generation Workflow Implemented
+
+| Concept | File / Function |
+|---|---|
+| Codegen state schema | `app/workflows/codegen/state.py:CodegenState` |
+| Codegen graph shape | `app/workflows/codegen/graph.py:build_codegen_graph` |
+| Developer scaffold | `app/workflows/codegen/developer.py:develop_task` |
+| Reviewer scaffold | `app/workflows/codegen/reviewers.py:review_generated_files` |
+| Workspace writer | `app/workflows/codegen/artifact_writer.py:write_generated_files` |
+| Bundle builder | `app/workflows/codegen/bundle_builder.py:build_bundle` |
+| Artifact download | `app/api/artifacts.py:download_run_artifact` |
