@@ -10,11 +10,13 @@ from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.db.init_db import init_db
 from app.db.session import dispose_engine
+from app.services.pattern_seeder import seed_canonical_patterns
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
     await init_db()
+    await seed_canonical_patterns()
     try:
         yield
     finally:

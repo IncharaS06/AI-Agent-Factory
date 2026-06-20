@@ -12,6 +12,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 5: project-scoped local FileStore.
 - Milestone 6: document upload, parsing, sectioning, and chunking.
 - Milestone 7: local embeddings and ChromaDB vector store.
+- Milestone 8: Agentic Design Patterns Knowledge Base.
 
 ## Local Setup — Windows PowerShell
 
@@ -93,6 +94,7 @@ feat: add project lifecycle api
 feat: add project-scoped local filestore
 feat: add document upload and parsing
 feat: add local embeddings and chroma vector store
+feat: add pattern knowledge base api
 ```
 
 ## Project Rules
@@ -193,3 +195,41 @@ app/services/rag.py
 ```
 
 The default embedding provider uses Sentence Transformers. A deterministic hash fallback exists only so tests remain hermetic when model weights are unavailable.
+
+
+## Pattern Knowledge Base
+
+The Pattern KB is the only global domain resource. It is still JWT-protected for the single-user assignment scope.
+
+Seed canonical patterns manually:
+
+```powershell
+python scripts/seed_patterns.py
+```
+
+Create a pattern:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/patterns -Headers $headers -ContentType "application/json" -Body '{"name":"Custom Pattern","intent":"Solve a problem","structure":"Agent and tool","when_to_use":"Use when needed","when_not_to_use":"Avoid when simple","prerequisites":"Tools","references":[],"tags":["custom"],"source":"user"}'
+```
+
+Search patterns:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/patterns/search -Headers $headers -ContentType "application/json" -Body '{"query":"retrieval citations","tags":["retrieval"],"top_k":8}'
+```
+
+Seeded canonical patterns:
+
+```text
+ReAct
+Reflection
+Planner-Executor
+Multi-Agent Debate
+Router
+RAG
+Tool-Use
+Hierarchical Agents
+Critic-Refine
+Map-Reduce / Parallel Workers
+```

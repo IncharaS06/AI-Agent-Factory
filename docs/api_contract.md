@@ -108,3 +108,44 @@ Returns parse status, section count, and chunk count. A document outside the pat
 ## `GET /projects/{project_id}/documents/{document_id}/sections`
 
 Returns the parsed document outline.
+
+
+## Pattern Knowledge Base
+
+All Pattern KB endpoints require `Authorization: Bearer <token>`.
+
+### `POST /patterns`
+
+Creates one pattern.
+
+### `POST /patterns/bulk`
+
+Creates many patterns from a JSON array. Existing names are returned unchanged, making bulk seeding idempotent.
+
+### `GET /patterns`
+
+Lists active patterns.
+
+### `GET /patterns/{id}`
+
+Returns one active pattern.
+
+### `PATCH /patterns/{id}`
+
+Updates one pattern and increments its version.
+
+### `DELETE /patterns/{id}`
+
+Soft-deletes one pattern.
+
+### `POST /patterns/search`
+
+Search request:
+
+```json
+{
+  "query": "retrieval citations",
+  "tags": ["retrieval"],
+  "top_k": 8
+}
+```
