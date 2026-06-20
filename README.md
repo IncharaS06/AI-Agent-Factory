@@ -11,6 +11,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 4: JWT-protected project lifecycle API.
 - Milestone 5: project-scoped local FileStore.
 - Milestone 6: document upload, parsing, sectioning, and chunking.
+- Milestone 7: local embeddings and ChromaDB vector store.
 
 ## Local Setup — Windows PowerShell
 
@@ -91,6 +92,7 @@ feat: add jwt authentication
 feat: add project lifecycle api
 feat: add project-scoped local filestore
 feat: add document upload and parsing
+feat: add local embeddings and chroma vector store
 ```
 
 ## Project Rules
@@ -167,3 +169,27 @@ PDF, DOCX, XLSX, MD, TXT
 ```
 
 PPTX support requires adding `python-pptx` and will be added if strict PPTX coverage is needed.
+
+
+## Vector Store and RAG
+
+Uploaded document chunks are indexed into the ChromaDB `documents` collection after parsing. Every indexed chunk contains project-scoped metadata:
+
+```json
+{
+  "project_id": "...",
+  "document_id": "...",
+  "section_id": "...",
+  "section_title": "...",
+  "page": 1,
+  "kind": "BRD"
+}
+```
+
+All document retrieval must filter by `project_id`. The helper lives in:
+
+```text
+app/services/rag.py
+```
+
+The default embedding provider uses Sentence Transformers. A deterministic hash fallback exists only so tests remain hermetic when model weights are unavailable.

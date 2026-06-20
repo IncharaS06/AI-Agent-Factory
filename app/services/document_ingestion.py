@@ -14,6 +14,7 @@ from app.db.session import get_sessionmaker
 from app.services.document_chunker import build_section_id, chunk_sections
 from app.services.document_parser import ParsedSection, parse_document
 from app.services.filestore import FileStore
+from app.services.vector_store import DocumentChunkForIndex, DocumentVectorStore
 from app.utils.mime_types import normalize_extension
 
 logger = logging.getLogger(__name__)
@@ -100,6 +101,13 @@ async def parse_and_persist_document(project_id: str, document_id: str) -> None:
                 sections=parsed_sections,
                 chunks=parsed_chunks,
             )
+            _index_chunks(
+                project_id=project_id,
+                document_id=document_id,
+                kind=document.kind,
+                sections=parsed_sections,
+                chunks=parsed_chunks,
+            )
             await session.commit()
         except Exception as exc:  # noqa: BLE001 - background job must mark failure cleanly
             logger.exception("document_parse_failed")
@@ -113,6 +121,36 @@ def _normalize_empty_sections(sections: list[ParsedSection]) -> list[ParsedSecti
     if normalized:
         return normalized
     return [ParsedSection(title="Document", text="", page=None, ordinal=1)]
+
+
+def _index_chunks(
+    *,
+    project_id: str,
+    document_id: str,
+    kind: str,
+    sections: list[ParsedSection],
+    chunks,
+) -> None:
+    section_by_id = {
+        build_section_id(document_id, section.ordinal): section
+        for section in sections
+    }
+    chunks_for_index = []
+    for chunk in chunks:
+        section = section_by_id[chunk.section_id]
+        chunks_for_index.append(
+            DocumentChunkForIndex(
+                chunk_id=chunk.chunk_id,
+                document_id=document_id,
+                section_id=chunk.section_id,
+                section_title=section.title,
+                text=chunk.text,
+                page=section.page,
+                kind=kind,
+                ordinal=chunk.ordinal,
+            ),
+        )
+    DocumentVectorStore().upsert_chunks(project_id=project_id, chunks=chunks_for_index)
 
 
 def _write_parse_artifacts(

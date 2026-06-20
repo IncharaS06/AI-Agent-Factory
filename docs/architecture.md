@@ -31,3 +31,17 @@ LangGraph checkpoints will use a separate SQLite database later at `CHECKPOINT_D
 ```
 
 Path traversal protection is implemented in `app/utils/safe_paths.py`. The FileStore is the only supported abstraction for uploaded documents, generated artifacts, graph renders, and codegen workspaces.
+
+
+## Vector Store
+
+`app/services/embeddings.py` provides the Sentence Transformers embedding layer.
+
+`app/services/chroma_client.py` provides the local ChromaDB persistent client with collections:
+
+- `documents`
+- `patterns`
+
+`app/services/vector_store.py` indexes uploaded document chunks into ChromaDB with mandatory `project_id` metadata.
+
+`app/services/rag.py` exposes project-scoped document retrieval for future workflows.

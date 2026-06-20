@@ -9,4 +9,5 @@ def test_healthz_returns_ok(client):
     assert body["environment"] == "dev"
     assert body["checks"]["sqlite"] == "ok"
     assert body["checks"]["filesystem"] == "ok"
+    assert body["checks"]["chroma"] == "ok"
     assert "x-request-id" in response.headers
