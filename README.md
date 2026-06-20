@@ -9,6 +9,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 2: async SQLite + SQLAlchemy database foundation.
 - Milestone 3: JWT authentication with register/login endpoints.
 - Milestone 4: JWT-protected project lifecycle API.
+- Milestone 5: project-scoped local FileStore.
 
 ## Local Setup — Windows PowerShell
 
@@ -87,6 +88,7 @@ feat: add fastapi application foundation
 feat: add async sqlite database setup
 feat: add jwt authentication
 feat: add project lifecycle api
+feat: add project-scoped local filestore
 ```
 
 ## Project Rules
@@ -112,4 +114,25 @@ List projects:
 
 ```powershell
 Invoke-RestMethod -Method Get -Uri http://127.0.0.1:8000/projects -Headers $headers
+```
+
+
+## Local File Storage
+
+Project-specific files are stored under:
+
+```text
+./data/projects/{project_id}/
+```
+
+The `FileStore` abstraction requires `project_id` for project-scoped paths and prevents path traversal.
+
+Runtime layout:
+
+```text
+data/projects/{project_id}/
+├── uploads/
+├── documents/
+├── runs/
+└── graphs/
 ```

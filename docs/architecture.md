@@ -20,3 +20,14 @@ Application data uses SQLite at `SQLITE_DB_PATH`, defaulting to:
 ```
 
 LangGraph checkpoints will use a separate SQLite database later at `CHECKPOINT_DB_PATH`.
+
+
+## Local File Storage
+
+`app/services/filestore.py` implements project-scoped filesystem storage. All project files are constrained to:
+
+```text
+{DATA_ROOT}/{project_id}/...
+```
+
+Path traversal protection is implemented in `app/utils/safe_paths.py`. The FileStore is the only supported abstraction for uploaded documents, generated artifacts, graph renders, and codegen workspaces.
