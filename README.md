@@ -19,6 +19,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 12: Planning workflow with pattern selection, research, architecture, task planning, and critic validation.
 - Milestone 13: Code generation workflow with developer/reviewer scaffold and bundle artifacts.
 - Milestone 14: Usage observability and traceability APIs.
+- Milestone 15: End-to-end demo script, sample BRD, graph rendering helper, and manual test docs.
 
 ## Local Setup — Windows PowerShell
 
@@ -107,6 +108,7 @@ feat: add requirements gathering workflow
 feat: add planning workflow
 feat: add code generation workflow
 feat: add observability and traceability api
+docs: add end-to-end demo guide
 ```
 
 ## Project Rules
@@ -445,4 +447,51 @@ document section -> requirement
 requirement -> selected pattern
 requirement -> task
 task -> generated file
+```
+
+
+## End-to-End Demo Script
+
+Start the API first:
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Then run the full local deterministic pipeline in another terminal:
+
+```powershell
+python scripts/run_pipeline.py --bundle-out demo_bundle.zip
+```
+
+The script uses:
+
+```text
+tests/samples/sample_brd.md
+```
+
+It performs:
+
+```text
+register/login -> project -> document upload -> requirements -> approve -> planning -> approve -> codegen -> bundle download -> traceability -> final approval
+```
+
+Render graph PNG placeholders:
+
+```powershell
+python scripts/render_graphs.py
+```
+
+Reset local runtime data:
+
+```powershell
+python scripts/reset_local_data.py
+python scripts/init_db.py
+python scripts/seed_patterns.py
+```
+
+Manual test guide:
+
+```text
+docs/manual_test.md
 ```
