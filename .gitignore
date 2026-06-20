@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Virtualenv
+.venv/
+venv/
+ENV/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local runtime data
+/data/*.sqlite
+/data/*.sqlite3
+/data/checkpoints.sqlite
+/data/app.sqlite
+/data/chroma/*
+!/data/chroma/.gitkeep
+/data/projects/*
+!/data/projects/.gitkeep
+
+# Generated outputs
+/generated/graph_png_cache/*
+!/generated/graph_png_cache/.gitkeep
+*.zip
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
