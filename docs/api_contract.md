@@ -149,3 +149,42 @@ Search request:
   "top_k": 8
 }
 ```
+
+
+## Workflow Run Foundation
+
+### `POST /projects/{project_id}/workflows/requirements`
+
+Creates a placeholder requirements workflow run and returns `202 Accepted`.
+
+### `POST /projects/{project_id}/workflows/planning`
+
+Creates a placeholder planning workflow run and returns `202 Accepted`.
+
+### `POST /projects/{project_id}/workflows/codegen`
+
+Creates a placeholder codegen workflow run and returns `202 Accepted`.
+
+### `GET /projects/{project_id}/runs`
+
+Lists project-scoped runs. Optional query: `status`.
+
+### `GET /projects/{project_id}/runs/{run_id}`
+
+Returns run status, current node, token/cost totals, and last error.
+
+### `GET /projects/{project_id}/runs/{run_id}/events`
+
+Streams SSE events. Events are persisted to `run_events` for replay.
+
+### `POST /projects/{project_id}/runs/{run_id}/approve`
+
+REST fallback for approval.
+
+### `POST /projects/{project_id}/runs/{run_id}/reject`
+
+REST fallback for rejection with feedback.
+
+### `POST /projects/{project_id}/runs/{run_id}/clarifications`
+
+REST fallback for clarification answers.

@@ -13,6 +13,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 6: document upload, parsing, sectioning, and chunking.
 - Milestone 7: local embeddings and ChromaDB vector store.
 - Milestone 8: Agentic Design Patterns Knowledge Base.
+- Milestone 9: workflow run manager, SSE replay stream, and HITL foundation.
 
 ## Local Setup — Windows PowerShell
 
@@ -95,6 +96,7 @@ feat: add project-scoped local filestore
 feat: add document upload and parsing
 feat: add local embeddings and chroma vector store
 feat: add pattern knowledge base api
+feat: add workflow run manager and streaming foundation
 ```
 
 ## Project Rules
@@ -233,3 +235,54 @@ Hierarchical Agents
 Critic-Refine
 Map-Reduce / Parallel Workers
 ```
+
+
+## Run Infrastructure and Streaming
+
+Trigger a placeholder requirements run:
+
+```powershell
+$run = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/projects/$($project.id)/workflows/requirements" -Headers $headers -ContentType "application/json" -Body '{"input":{"document_ids":[]}}'
+```
+
+Check run status:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($run.run_id)" -Headers $headers
+```
+
+Replay persisted SSE events:
+
+```powershell
+Invoke-WebRequest -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($run.run_id)/events?replay_only=true" -Headers $headers
+```
+
+Approve a run through REST fallback:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($run.run_id)/approve" -Headers $headers
+```
+
+## WebSocket HITL Protocol
+
+Endpoint:
+
+```text
+WS /projects/{project_id}/runs/{run_id}/hitl?token={jwt}
+```
+
+Message envelope:
+
+```json
+{
+  "type": "approval_response",
+  "request_id": "uuid",
+  "payload": {
+    "decision": "approve"
+  }
+}
+```
+
+WebSockets are only for server-initiated HITL prompts and client responses. They are not a chat channel.
+
+Current milestone provides the transport and fallback surfaces. LangGraph `interrupt` resume wiring is added in the workflow milestones.
