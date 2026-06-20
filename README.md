@@ -16,6 +16,7 @@ Backend-only, local-first AI Agent Factory using FastAPI, SQLite, SQLAlchemy, JW
 - Milestone 9: workflow run manager, SSE replay stream, and HITL foundation.
 - Milestone 10: LangGraph common infrastructure, node hooks, usage tracing, graph PNG endpoint.
 - Milestone 11: Requirements Gathering workflow with reflection gap analysis and approval HITL scaffold.
+- Milestone 12: Planning workflow with pattern selection, research, architecture, task planning, and critic validation.
 
 ## Local Setup — Windows PowerShell
 
@@ -101,6 +102,7 @@ feat: add pattern knowledge base api
 feat: add workflow run manager and streaming foundation
 feat: add langgraph workflow infrastructure
 feat: add requirements gathering workflow
+feat: add planning workflow
 ```
 
 ## Project Rules
@@ -361,3 +363,33 @@ Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/projects/$($project.i
 ```
 
 If no usable document content is available, the workflow pauses and creates a clarification request. The WebSocket transport can re-send the pending request. Full LangGraph `interrupt`/`Command(resume=...)` wiring is expanded in later workflow refinements.
+
+
+## Planning Workflow
+
+After approving requirements, trigger planning:
+
+```powershell
+$planningRun = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/projects/$($project.id)/workflows/planning" -Headers $headers -ContentType "application/json" -Body '{"input":{}}'
+```
+
+Get generated tasks:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($planningRun.run_id)/tasks" -Headers $headers
+```
+
+Get cited research log:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/projects/$($project.id)/runs/$($planningRun.run_id)/research" -Headers $headers
+```
+
+Artifacts are written under:
+
+```text
+data/projects/{project_id}/runs/{run_id}/selected_patterns.md
+data/projects/{project_id}/runs/{run_id}/research_log.json
+data/projects/{project_id}/runs/{run_id}/architecture.md
+data/projects/{project_id}/runs/{run_id}/task_list.json
+```

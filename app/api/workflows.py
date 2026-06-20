@@ -82,6 +82,7 @@ async def trigger_planning_workflow(
     project_id: str,
     payload: WorkflowTriggerRequest,
     response: Response,
+    background_tasks: BackgroundTasks,
     session: DbSession,
     current_user: CurrentUser,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
@@ -94,6 +95,8 @@ async def trigger_planning_workflow(
         session=session,
         current_user=current_user,
         idempotency_key=idempotency_key,
+        background_tasks=background_tasks,
+        execute_background=True,
     )
 
 

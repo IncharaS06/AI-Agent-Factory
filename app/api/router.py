@@ -8,8 +8,10 @@ from app.api import (
     hitl_ws,
     patterns,
     projects,
+    research,
     runs,
     sse,
+    tasks,
     workflow_graphs,
     workflows,
 )
@@ -23,6 +25,8 @@ api_router.include_router(patterns.router)
 api_router.include_router(workflows.router)
 api_router.include_router(runs.router)
 api_router.include_router(sse.router)
+api_router.include_router(tasks.router)
+api_router.include_router(research.router)
 api_router.include_router(approvals.router)
 api_router.include_router(hitl_ws.router)
 api_router.include_router(workflow_graphs.router)

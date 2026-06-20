@@ -37,3 +37,18 @@ This file maps required concepts to implementation locations as they are added.
 | Reflection/self-critique | `app/workflows/requirements/nodes.py:self_critique_gap_analysis_node` |
 | Artifact rendering | `app/workflows/requirements/artifact_renderer.py` |
 | Requirements runner | `app/workflows/requirements/runner.py:run_requirements_workflow` |
+
+## Planning Workflow Implemented
+
+| Concept | File / Function |
+|---|---|
+| Planning state schema with reducers | `app/workflows/planning/state.py:PlanningState` |
+| Planning graph shape | `app/workflows/planning/graph.py:build_planning_graph` |
+| Complexity routing | `app/workflows/planning/nodes.py:route_complexity_node` |
+| Pattern selector | `app/workflows/planning/nodes.py:select_patterns_node` |
+| Researcher subgraph placeholder | `app/workflows/planning/nodes.py:research_node` |
+| Architect agent | `app/workflows/planning/nodes.py:architect_node` |
+| Planner agent | `app/workflows/planning/nodes.py:planner_node` |
+| Critic loop condition | `app/workflows/planning/nodes.py:critic_passed` |
+| Task endpoints | `app/api/tasks.py` |
+| Research endpoint | `app/api/research.py` |
