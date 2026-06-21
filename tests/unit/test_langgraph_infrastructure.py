@@ -92,6 +92,7 @@ def test_workflow_graph_png_endpoint(client):
     assert response.status_code == 200
     assert response.headers["content-type"] == "image/png"
     assert response.content.startswith(b"\x89PNG")
+    assert len(response.content) > 1000
 
 
 def test_unknown_workflow_graph_returns_404(client):
